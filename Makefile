@@ -95,6 +95,7 @@ import:
 	@echo "  • Review your ./artifacts folder and move imported content to:"
 	@echo "    → ./manuscript — to store chapters and appendices"
 	@echo "    → ./assets     — to store images and other assets"
+	@echo "    → ./pandoc.yaml — to merge the extracted metadata, if any"
 	@echo ""
 	@echo "Tip: Keeping one file per chapter or section is ideal for clarity and maintainability"
 	@echo ""
@@ -151,8 +152,8 @@ reset:
 
 # Verify the Keystone Docker image signature
 verify:
-	@docker run --rm ghcr.io/sigstore/cosign/cosign:v3.1.3@sha256:9e5c2f2edc34351160407ca3416c61855bdf9403c3c5936e0f0be7fc261611b8 verify \
-		ghcr.io/knight-owl-dev/keystone:v2.4.1 \
+	@docker run --rm ghcr.io/sigstore/cosign/cosign:v3.1.7@sha256:14c59b6bf8c81a92558aef3628978860e0ca4997797cff8d1bb363d61266134d verify \
+		ghcr.io/knight-owl-dev/keystone:v2.5.0 \
 		--certificate-oidc-issuer https://token.actions.githubusercontent.com \
 		--certificate-identity-regexp '^https://github\.com/knight-owl-dev/keystone/'
 

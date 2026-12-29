@@ -7,10 +7,13 @@ property of its respective maintainers.
 
 ### Pandoc
 
+The binary is the statically linked build the Pandoc project publishes, unmodified. It bundles the Haskell dependencies
+[Pandoc's source](https://github.com/jgm/pandoc) declares and the C libraries they link, each under its own license.
+
 - License: [GNU General Public License v2 or later](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 - License file: [.licenses/Pandoc.md](.licenses/Pandoc.md)
 - Source: [https://pandoc.org/](https://pandoc.org/)
-- Included in the Docker image
+- Included in the Docker image; `.pandoc/includes/epub-page.xhtml` is its EPUB page template, with a slot added
 
 ### LaTeX / TeX Live
 
@@ -28,7 +31,7 @@ property of its respective maintainers.
 
 - License: [MIT License](https://www.lua.org/license.html)
 - Source: [https://www.lua.org/](https://www.lua.org/)
-- Used for Pandoc filters; no Lua binary is redistributed
+- Built into Pandoc, which runs its filters with it
 
 ### Docker
 
@@ -41,6 +44,14 @@ property of its respective maintainers.
 - License: [MIT License](https://github.com/mikefarah/yq/blob/master/LICENSE)
 - Source: [https://github.com/mikefarah/yq](https://github.com/mikefarah/yq)
 - Included in the Docker image
+
+### pandoc-lint
+
+- License: [GNU General Public License v2 or later](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+- SPDX: `GPL-2.0-or-later`
+- Source:
+  [https://github.com/knight-owl-dev/prettier-plugin-pandoc/tree/main/packages/pandoc-lint](https://github.com/knight-owl-dev/prettier-plugin-pandoc/tree/main/packages/pandoc-lint)
+- Included in the Docker image — its license, notices and source pointer ship in `/usr/share/doc/pandoc-lint/`
 
 ### cosign
 
@@ -55,13 +66,8 @@ These are the packages the engine image asks Ubuntu's archive for. Each package'
 stating the terms outright, or naming a license whose text is at `/usr/share/common-licenses/<license>` in the same
 image.
 
-Installing them brings the other packages the distribution says they need. Those are redistributed as part of Ubuntu's
-own package set rather than chosen here, and each carries its copyright file the same way.
-
-The image is built on the published `pandoc/minimal` image, redistributed unmodified. Pandoc itself is listed above; the
-rest of what that image carries is Ubuntu's package set on the same terms, documented the same way. Packages built from
-one source share a copyright file, so a package without one of its own is covered by the file of another built from the
-same source.
+Their dependencies come with them, and the rest of the system with Canonical's `ubuntu` image, which the engine builds
+on unmodified. Each of those packages carries its copyright file the same way; packages built from one source share it.
 
 ### Font rendering
 
@@ -81,13 +87,20 @@ Command-line programs the pipeline runs as subprocesses.
 - [GNU General Public License v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html): socat (the client the engine
   uses to reach a hook's Unix socket)
 
+### Init process
+
+The container's PID 1, which runs the build and passes it a stop signal.
+
+- [MIT License (Expat)](https://github.com/krallin/tini/blob/master/LICENSE): tini (forwards signals to the command and
+  reaps its children)
+
 ## TeX Live Packages
 
 Installed via `install-tl` and `tlmgr` from a pinned tlnet snapshot, each license as the TeX Live catalogue records it
 for that package. Font packages are attributed under Fonts, as are `lm` and `lm-math`, which are installed for the
 default and math fonts.
 
-Hyphenation patterns (`hyphen-basque` through `hyphen-swedish`) ship via [hyph-utf8](https://ctan.org/pkg/hyph-utf8).
+Hyphenation patterns (`hyphen-basque` through `hyphen-ukrainian`) ship via [hyph-utf8](https://ctan.org/pkg/hyph-utf8).
 Each file under `/opt/texlive/texdir/texmf-dist/tex/generic/hyph-utf8/patterns/tex/` in the image carries its own
 copyright and license in its header. Terms vary by language, and by file within a language, so no single license covers
 the set.
@@ -101,9 +114,10 @@ source is `https://ctan.org/pkg/<name>`.
 - [LPPL 1.2](https://www.latex-project.org/lppl/): upquote
 - [LPPL 1.3](https://www.latex-project.org/lppl/): babel, babel-basque, babel-czech, babel-danish, babel-dutch,
   babel-english, babel-finnish, babel-german, babel-hungarian, babel-norsk, babel-polish, babel-portuges, babel-spanish,
-  babel-swedish, caption, fancyvrb, hyperref, multirow, setspace, soul, xurl
-- [LPPL 1.3c](https://www.latex-project.org/lppl/): amsmath, babel-french, babel-italian, bidi, bookmark, booktabs,
-  fontspec, footnotehyper, geometry, graphics, iftex, latex, microtype, parskip, tools, unicode-math, xcolor
+  babel-swedish, babel-turkish, caption, fancyvrb, hyperref, multirow, setspace, soul, xurl
+- [LPPL 1.3c](https://www.latex-project.org/lppl/): amsmath, babel-french, babel-italian, babel-russian,
+  babel-ukrainian, bidi, bookmark, booktabs, fontspec, footnotehyper, geometry, graphics, iftex, latex, microtype,
+  parskip, tools, unicode-math, xcolor
 - [SIL Open Font License](https://openfontlicense.org/): amsfonts (AMS math symbol fonts)
 - Free (permissive, redistribution allowed): ec (EC font metrics, required by soul), framed, ulem
 - [X11/MIT License](https://spdx.org/licenses/X11.html): xetex
@@ -112,15 +126,15 @@ source is `https://ctan.org/pkg/<name>`.
 
 The packages Keystone's own features need. Each package's source is `https://ctan.org/pkg/<name>`.
 
-- [LPPL 1.2](https://www.latex-project.org/lppl/): endnotes (collected endnotes, gathered at the end of a document),
-  psnfss (provides pifont.sty for Dingbat symbols)
+- [LPPL 1.2](https://www.latex-project.org/lppl/): psnfss (provides pifont.sty for Dingbat symbols)
 - [LPPL 1.3](https://www.latex-project.org/lppl/): fancyhdr (page layout, via page-layout-fancyhdr.tex), fvextra
   (fancyvrb extensions for code listings), tcolorbox (colored boxes for callout and aside blocks), tikzfill (fill
   patterns, a tcolorbox skins dependency)
 - [LPPL 1.3c](https://www.latex-project.org/lppl/): draftwatermark (watermark overlay for draft documents), hyperxmp
   (embeds keywords and metadata into the PDF Info dict and XMP stream), koma-script (KOMA-Script document classes, plus
   scrlayer-scrpage.sty), lettrine (drop caps), lineno (line numbering, used by pandoc), pdfcol (color stacks, a
-  tcolorbox skins dependency), ragged2e (hyphenation-preserving ragged-right)
+  tcolorbox skins dependency), ragged2e (hyphenation-preserving ragged-right), zref (zref-perpage, restarting page
+  footnote symbols on each page under endnotes)
 
 ## Fonts
 
@@ -189,23 +203,34 @@ Pagella, Termes, Heros, Schola, Bonum, Adventor, Cursor.
 - Copyright: Adobe Systems Incorporated
 - Included in the Docker image
 
+### Noto Sans Symbols 2
+
+Symbol font with ornaments, flowers and pointing hands.
+
+- License: SIL Open Font License 1.1
+- SPDX: `OFL-1.1`
+- Source: [https://github.com/notofonts/symbols](https://github.com/notofonts/symbols)
+- Copyright: The Noto Project Authors (Google)
+- Included in the Docker image
+
 ### Fourier Ornaments
 
 Ornamental glyph font (`FourierOrns`) from the `fourier` package.
 
-- License: LaTeX Project Public License 1.3c
-- SPDX: `LPPL-1.3c`
+- License: SIL Open Font License 1.1
+- SPDX: `OFL-1.1`
 - Source: [https://ctan.org/pkg/fourier](https://ctan.org/pkg/fourier)
-- Copyright: Michel Bovani
+- Copyright: Michel Bovani, Daniel Flipo
 - Included in the Docker image
 
 ### IM Fell Flowers
 
 Floral printer's ornament fonts (`FeFlow1`, `FeFlow2`) from the `imfellenglish` package — a digital revival of the
-17th-century IM Fell types.
+17th-century IM Fell types. A publication that uses them has to credit the designer; the license beside the fonts has
+the wording.
 
-- License: SIL Open Font License 1.1
-- SPDX: `OFL-1.1`
+- License: The designer's own (free to use with credit, not to be changed or sold)
+- SPDX: `LicenseRef-IM-Fell-Flowers`
 - Source: [https://ctan.org/pkg/imfellenglish](https://ctan.org/pkg/imfellenglish)
 - Copyright: Igino Marini (digital revival)
 - Included in the Docker image

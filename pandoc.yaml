@@ -22,13 +22,19 @@ title: Hello World
 # An optional line beneath the title.
 subtitle: The sample book using the Keystone project
 
-# Author or organization; comma-separate several.
+# Author or organization; separate several with semicolons, or write a list.
+# https://keystone.knight-owl.dev/configuration/metadata/#several-authors
 author: Knight Owl LLC
 
 # auto (the build date), disabled, or literal text such as March 30, 2025.
 date: auto
 
-# BCP-47 code — sets hyphenation and the labels Keystone generates, such as
+# The publication date an EPUB's file carries, where date can't be read as one:
+# 2025, 2025-03 or 2025-03-30.
+# https://keystone.knight-owl.dev/configuration/metadata/#publication-date
+date-meta:
+
+# BCP-47 code — sets hyphenation and the words Keystone writes, such as
 # "Contents". e.g. en, en-US, uk-UA, de, fr.
 lang: en-US
 
@@ -70,18 +76,22 @@ indent-control: disabled
 # https://keystone.knight-owl.dev/writing/notes-and-citations/#where-notes-land
 note-placement:
 
+# The endnotes' heading (PDF). Empty writes "Notes" in the book's language.
+notes-title:
+
 # ------------------------------------------------------------------------------
 # Running headers & footers (PDF only)
 # https://keystone.knight-owl.dev/writing/running-headers/
 # ------------------------------------------------------------------------------
 #
 # Each text key takes inline markdown, shortcuts, and {placeholder} tokens —
-# {title}, {author}, {date}, {page}, {chapter}, {section}, and any mark declared
-# below. `disabled` suppresses a key; a -recto / -verso key overrides the
+# {title}, {author}, {date}, {page}, {part}, {chapter}, {section}, and any mark
+# declared below. `disabled` suppresses a key; a -recto / -verso key overrides the
 # un-suffixed one on that parity.
 
 # Mark channels the manuscript sets with [text]{.set mark="name"} and a header
-# reads back as {name}:
+# reads back as {name}, the first value set on the page. [{name}]{.show value=last}
+# or value=top reads another. Declare them here:
 #
 # marks:
 #   - poem-author
@@ -92,10 +102,10 @@ marks:
 header-text:
 
 # Header content on recto (right-hand) pages.
-header-text-recto:
+header-text-recto: "{chapter}"
 
 # Header content on verso (left-hand) pages.
-header-text-verso:
+header-text-verso: "{title}"
 
 # enabled draws a thin rule beneath the running header on body pages.
 header-rule: disabled
@@ -126,22 +136,24 @@ page-number-position:
 # https://keystone.knight-owl.dev/configuration/metadata/#summary-fields
 # ------------------------------------------------------------------------------
 #
-# Your target requires one of these; the others are filled in from it —
-# abstract to description, description to subject.
+# Your target requires one of these.
 
 # The blurb. Required for book and scrbook. Becomes dc:description in EPUB,
-# DOCX and ODT.
+# DOCX and ODT, and a PDF's /Subject.
 description: |
   This is a tribute to beginnings.
   In every language, in every framework, "Hello, world" is the first spark — the moment code speaks back.
   This sample book is your invitation to begin — to build something real, reproducible, and yours.
 
-# The subject field in every format — PDF /Subject, and dc:subject in EPUB,
-# DOCX and ODT. Empty takes description; set it only for a different value.
+# One line, or a list of categories, each a line or a map of text, authority
+# and term (a BISAC heading, say). An EPUB lists each as dc:subject. Elsewhere
+# a list joins the keywords and one line is the subject, but for a PDF with a
+# description, which takes /Subject: there the line joins the keywords.
 subject:
 
-# Required for article, report and their KOMA counterparts. Renders as an
-# abstract block in the PDF, and fills description when that is blank:
+# Required for article, report and their KOMA counterparts. Prints as an
+# abstract block in every format but a book or scrbook PDF, which leaves it out
+# with a warning:
 #
 # abstract: |
 #   A concise summary of the article's content and purpose.

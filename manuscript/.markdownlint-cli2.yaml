@@ -1,0 +1,6 @@
+config:
+  MD013:
+    line_length: 120
+  # markdownlint reads a fenced div's `:::` as paragraph text, so a list set
+  # against its fences trips MD032. Pandoc reads it the same either way.
+  MD032: false
