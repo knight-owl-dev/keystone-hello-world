@@ -90,6 +90,9 @@ dialog lines from surrounding text, use a blank line — it’s more reliable ac
 whitespace being trimmed automatically.
 :::
 
+::: pagebreak
+:::
+
 ### Example Output Using Line Breaks
 
 The wind stirred the grass in slow, whispering waves.
@@ -290,6 +293,38 @@ For example, to create a page break, you can write:
 
 This is a new chapter that starts on a new page.
 ```
+
+## Scene Breaks
+
+A scene break marks a shift in time or place within a chapter. The `scene-break` div prints `* * *`. To use an ornament
+of your own, define a shortcut on top of it:
+
+```yaml
+pause:
+  class: scene-break
+  body: |
+    ~ ~ ~
+```
+
+Then place it between two scenes:
+
+```markdown
+They moved on, not quickly.
+
+::: pause
+:::
+
+The morning came slowly.
+```
+
+Which renders as:
+
+They moved on, not quickly.
+
+::: pause
+:::
+
+The morning came slowly.
 
 ::: pagebreak
 :::
