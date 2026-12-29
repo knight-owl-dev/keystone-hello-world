@@ -31,7 +31,7 @@ my-serif:
 ```
 
 **Required:** `main.file` and `css` — an entry without either is skipped. `main.license` is expected. The rest — `bold`,
-`italic`, `bold_italic`, `sans`, `main.path` — are optional.
+`italic`, `bold_italic`, `small_caps`, `credit`, `sans`, `main.path` — are optional.
 
 ### The `license` field
 
@@ -47,6 +47,32 @@ main:
 Always a list, even for a single file. A dual-licensed font names both texts, and several fonts may name the same file.
 Leaving the field out warns; `license: []` says there is nothing to pass on. Why the texts have to travel, and which
 formats carry them, is at <https://keystone.knight-owl.dev/errors/missing-font-license/>.
+
+### The `small_caps` field
+
+Only for a font that keeps its small caps in files of their own. Name one for each style that has it:
+
+```yaml
+main:
+  small_caps:
+    regular: MySerifSC-Regular.otf
+    italic: MySerifSC-Italic.otf
+```
+
+It takes `regular`, `bold`, `italic` and `bold_italic`. PDF only: an e-reader makes small caps itself.
+
+### The `credit` field
+
+Only for a font whose license asks a book to print a credit. Give its wording, a line of Markdown marked with its
+language:
+
+```yaml
+main:
+  credit: "[Set in My Serif by Jane Doe.]{lang=en}"
+```
+
+A `font-credits` block in the book's text prints it, and a PDF or EPUB that names the font without one warns. See
+<https://keystone.knight-owl.dev/writing/typography/#a-credit-for-the-font>.
 
 ### The `css` field
 
@@ -165,12 +191,11 @@ Keystone validates font entries at build time:
 - **Key collisions** — if a user font key matches a built-in font name, the built-in wins and a warning is emitted.
   Choose a different key.
 - **Missing required fields** — entries without `main.file` or `css` are skipped with a warning.
-- **Duplicate filenames** — two entries naming the same file stop the build, case ignored. Rename yours, or drop the
-  surplus entry. See <https://keystone.knight-owl.dev/errors/duplicate-font-file/>.
 - **Undeclared terms** — a font that declares no license, or declares one Keystone cannot use, warns. See
   <https://keystone.knight-owl.dev/errors/missing-font-license/>.
 
 ## File Requirements
 
 - Font files must be OpenType or TrueType (`.otf`/`.ttf`)
-- All font files go flat in this `fonts/` directory (no subdirectories)
+- Font and license files may take any name, and may sit in a folder here: list one with its folder
+  (`faces/MySerif-Italic.otf`)

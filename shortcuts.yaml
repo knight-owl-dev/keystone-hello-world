@@ -1,39 +1,34 @@
-# shortcuts.yaml — Project-specific style aliases
+# shortcuts.yaml — Your book's shortcuts
 #
-# Define your own vocabulary on top of Keystone's built-in system shortcuts
-# (align, font, figure, etc.). User shortcuts layer on top of system
-# shortcuts with last-writer-wins — defining a name that matches a system
-# shortcut shadows it; deleting the entry restores the default.
+# Define your own vocabulary on top of Keystone's system shortcuts (align,
+# font, figure, etc.). A new shortcut builds on the shortcut its class names;
+# defining a system shortcut's name shadows it, and deleting the entry
+# restores it.
 #
 # Format:
 #   shortcut-name:
-#     class: handler-or-shortcut
+#     class: another-shortcut
 #     interface:
 #       attr-name:
-#         bind: class.handler-attr
+#         bind: class.attr
 #         default: value
 #
-# Example — a named font preset:
+# Example — a named font preset, inheriting font's size and style:
 #   garamond:
 #     class: font
 #     interface:
 #       family:
-#         bind: class.family
 #         default: eb-garamond
-#       size:
-#         bind: class.size
-#       style:
-#         bind: class.style
 #
 # Example — a chain shortcut building on the preset above:
 #   small-garamond:
 #     class: garamond
 #     interface:
 #       size:
-#         bind: class.size
 #         default: small
 #
-# See docs/shortcuts.md for the full interface system reference.
+# See https://keystone.knight-owl.dev/shortcuts/writing-shortcuts/ for the full
+# interface system reference.
 
 poem-date:
   class: align

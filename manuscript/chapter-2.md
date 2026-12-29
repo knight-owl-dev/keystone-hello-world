@@ -205,7 +205,7 @@ XeLaTeX engine with full Unicode support.}
 Two spans are used here:
 
 - `[, powered by \LaTeX,]{.latex-only}` — a parenthetical aside containing the `\LaTeX` command, which renders the stylized logo in PDF. Purely cosmetic.
-- `[\footnote{...}]{.latex-only}` — a `\footnote` that adds a numbered footnote at the bottom of the page. EPUB has no fixed pages, so the span is stripped entirely.
+- `[\footnote{...}]{.latex-only}` — a `\footnote` that adds a footnote at the bottom of the page. EPUB has no fixed pages, so the span is stripped entirely.
 
 ::: pagebreak
 :::
@@ -233,7 +233,9 @@ If you frequently use a specific figure size, define a shortcut in `shortcuts.ya
 ```yaml
 thumbnail:
   class: figure
-  width: 25%
+  interface:
+    width:
+      default: 25%
 ```
 
 Then use the shortcut name directly:
