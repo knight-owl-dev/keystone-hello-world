@@ -102,10 +102,10 @@ marks:
 header-text:
 
 # Header content on recto (right-hand) pages.
-header-text-recto:
+header-text-recto: "{chapter}"
 
 # Header content on verso (left-hand) pages.
-header-text-verso:
+header-text-verso: "{title}"
 
 # enabled draws a thin rule beneath the running header on body pages.
 header-rule: disabled
