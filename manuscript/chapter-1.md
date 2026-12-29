@@ -9,10 +9,12 @@ Every project has a story. This one begins not with a book, but with a problem.
 ## The Friction We Felt
 
 ::: {.dropcap lines=2}
-Somewhere between the outline and the output, between raw ideas and polished pages, we realized that publishing — for developers — felt... wrong.
+Somewhere between the outline and the output, between raw ideas and polished pages, we realized that publishing — for
+developers — felt... wrong.
 :::
 
-Writing was manageable. Structuring was fine. But **publishing**? That was a patchwork of copy-pasting, PDF settings, rogue formatting, and mysterious style files.
+Writing was manageable. Structuring was fine. But **publishing**? That was a patchwork of copy-pasting, PDF settings,
+rogue formatting, and mysterious style files.
 
 It wasn’t joyful. It wasn’t versioned. It wasn’t reproducible.
 
@@ -41,7 +43,8 @@ It's not a platform. It’s a philosophy:
 - **Authorship is ownership.**
 - **Tooling should support you, not surprise you.**
 
-Everything in Keystone is discoverable, editable, and version-controlled. From the layout to the metadata, you are in command.
+Everything in Keystone is discoverable, editable, and version-controlled. From the layout to the metadata, you are in
+command.
 
 No black boxes. No wizard-driven magic. Just Markdown, Make, and a beautifully transparent build.
 
@@ -49,7 +52,8 @@ No black boxes. No wizard-driven magic. Just Markdown, Make, and a beautifully t
 
 Keystone didn’t emerge in a vacuum.
 
-It’s one stepping stone in a longer journey — a broader initiative called **Hourglass** — an effort to rethink how knowledge is shaped, structured, and shared. But that's a story for another book.
+It’s one stepping stone in a longer journey — a broader initiative called **Hourglass** — an effort to rethink how
+knowledge is shaped, structured, and shared. But that's a story for another book.
 
 Still, you may notice echoes of it here: clarity of purpose, clean boundaries, and timeless simplicity.
 
@@ -57,7 +61,8 @@ Still, you may notice echoes of it here: clarity of purpose, clean boundaries, a
 
 If you’re reading this, you’ve already taken the first step.
 
-This chapter — this book — is a working example of what Keystone makes possible. It exists to inspire you, guide you, or just give you something to modify and make your own.
+This chapter — this book — is a working example of what Keystone makes possible. It exists to inspire you, guide you, or
+just give you something to modify and make your own.
 
 You can build from here. Or you can delete it all and start fresh.
 
