@@ -291,6 +291,9 @@ For example, to create a page break, you can write:
 This is a new chapter that starts on a new page.
 ```
 
+::: pagebreak
+:::
+
 ## Poem Dates
 
 If you want to include dates in your poems, you can use the `::: poem-date` directive after defining a shortcut for the
