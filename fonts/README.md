@@ -18,6 +18,9 @@ overrides, and in shortcuts.
 Each entry maps a key (your chosen name) to font metadata:
 
 ```yaml
+# @class font
+# @attr family : "my-serif" | font-family
+
 my-serif:
   main:
     file: MySerif-Regular.otf
@@ -89,6 +92,18 @@ css: '"My Sans", "Helvetica Neue", sans-serif'
 # Monospace with fallbacks
 css: '"My Mono", "Courier New", monospace'
 ```
+
+### The annotation
+
+The two comment lines above the first font add your fonts' names to the ones your editor offers. Write them once, below
+an empty line, and list every font you register:
+
+```yaml
+# @class font
+# @attr family : "my-serif" | "my-sans" | font-family
+```
+
+A build ignores them. See <https://keystone.knight-owl.dev/writing/typography/#custom-fonts>.
 
 ## Common Scenarios
 
@@ -167,6 +182,8 @@ A word in [My Serif]{.font family="my-serif"} inline.
 Or define a shortcut in `shortcuts.yaml`:
 
 ```yaml
+# @class my-serif-text : font - Text in My Serif.
+# @attr family = my-serif
 my-serif-text:
   class: font
   interface:
