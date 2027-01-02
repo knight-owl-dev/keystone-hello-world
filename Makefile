@@ -153,7 +153,7 @@ reset:
 # Verify the Keystone Docker image signature
 verify:
 	@docker run --rm ghcr.io/sigstore/cosign/cosign:v3.1.7@sha256:14c59b6bf8c81a92558aef3628978860e0ca4997797cff8d1bb363d61266134d verify \
-		ghcr.io/knight-owl-dev/keystone:v2.5.3 \
+		ghcr.io/knight-owl-dev/keystone:v2.5.4 \
 		--certificate-oidc-issuer https://token.actions.githubusercontent.com \
 		--certificate-identity-regexp '^https://github\.com/knight-owl-dev/keystone/'
 
