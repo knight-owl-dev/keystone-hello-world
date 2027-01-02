@@ -54,7 +54,7 @@ fonts/fonts-registry.yaml.
 <!--
 Aligns the text inside it.
 
-@class align (div)
+@class align (div, restricted)
 @attr style - The alignment.
 | "left"
 | "center"
@@ -67,7 +67,7 @@ Aligns the text inside it.
 <!--
 A figure with an alignment, and room below its caption.
 
-@class aligned-figure (div)
+@class aligned-figure (div, restricted)
 @attr align : align.style = center - The alignment.
 @attr caption-width : figure.caption-width - `full` lets the caption be as wide as the text.
 @attr identifier - An id for cross-references; `#id` sets it too.
@@ -80,20 +80,21 @@ A figure with an alignment, and room below its caption.
 Numbers the chapters after it as appendices, or the sections of an article, in a
 PDF. Write it as an empty div, or on the first appendix's heading.
 
-@class appendix (div, heading)
+@class appendix (div, heading, restricted)
 @attr numbering = upper-alpha - How appendices are numbered.
 | "upper-alpha" - A, B, or the letters of the book's language.
 | "lower-alpha" - a, b, likewise.
 | "upper-roman" - I, II.
 | "lower-roman" - i, ii.
 | "arabic" - 1, 2.
+@attr part : container.part - Not needed here: the appendices end the part before them.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#appendix
 -->
 
 <!--
 A callout with a colored border and a tinted background.
 
-@class aside (div)
+@class aside (div, restricted)
 @attr border : "none" - `none` removes the border.
 @attr color - The accent color, as `#rrggbb`, in place of the type's own.
 @attr title - A line of Markdown. Left out, it is the type's name in the book's language;
@@ -109,7 +110,7 @@ A callout with a colored border and a tinted background.
 <!--
 Groups what it holds and prints nothing of its own.
 
-@class container (div, span, heading)
+@class container (div, span, heading, restricted)
 @attr part : "none" - `none` takes a `#` heading out of the part before it.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#container
 -->
@@ -117,7 +118,7 @@ Groups what it holds and prints nothing of its own.
 <!--
 Sets a bullet list as dialogue, each line opening with a dash.
 
-@class dialog (div)
+@class dialog (div, restricted)
 @attr style : "default" | "hanging" - `hanging` indents wrapped lines under the speech.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#dialog
 -->
@@ -134,7 +135,7 @@ Keeps its content in a DOCX only.
 Enlarges the first letter of a chapter or a section. A div finds the letter itself;
 a span, as in `[T]{.dropcap}`, says which.
 
-@class dropcap (div, span)
+@class dropcap (div, span, restricted)
 @attr font-family : font.family - A font for the letter alone.
 @attr lines : integer(1..10) = 3 - How many lines tall the letter is.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#dropcap
@@ -143,7 +144,7 @@ a span, as in `[T]{.dropcap}`, says which.
 <!--
 A quotation that opens a chapter: narrow and italic, with an optional source.
 
-@class epigraph (div)
+@class epigraph (div, restricted)
 @attr font-family : font.family - The font.
 @attr font-size : font.size - The size.
 @attr font-style : font.style = italic - The weight and slant; `normal` is upright.
@@ -162,7 +163,7 @@ Keeps its content in an EPUB only.
 <!--
 An image with a width, and its alt text as the caption.
 
-@class figure (div)
+@class figure (div, restricted)
 @attr caption-width : "full" - `full` lets the caption be as wide as the text.
 @attr width - A length, as `5cm`, or a whole percentage to 100, as `50%`.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#figure
@@ -171,14 +172,14 @@ An image with a width, and its alt text as the caption.
 <!--
 Prints the credit each of the book's fonts asks for, or nothing where none does.
 
-@class font-credits (div, empty)
+@class font-credits (div, empty, restricted)
 @see https://keystone.knight-owl.dev/shortcuts/reference/#font-credits
 -->
 
 <!--
 Sets a font, a size or a style, in any combination.
 
-@class font (div, span)
+@class font (div, span, restricted)
 @attr family : font-family - The font.
 @attr size : font-size - The size.
 @attr style - The weight and slant.
@@ -193,7 +194,7 @@ Sets a font, a size or a style, in any combination.
 Keeps its content only when one of the symbols is defined. A build configuration in
 `project.conf` defines symbols, and every build defines its format's.
 
-@class ifdef (div, span)
+@class ifdef (div, span, restricted)
 @attr symbol (required) - A symbol, or several with spaces between.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#ifdef-ifndef
 -->
@@ -201,7 +202,7 @@ Keeps its content only when one of the symbols is defined. A build configuration
 <!--
 Keeps its content only when none of the symbols is defined. The opposite of `ifdef`.
 
-@class ifndef (div, span)
+@class ifndef (div, span, restricted)
 @attr symbol (required) - A symbol, or several with spaces between.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#ifdef-ifndef
 -->
@@ -224,7 +225,7 @@ Highlights text.
 <!--
 Sets its content in columns.
 
-@class multicol (div)
+@class multicol (div, restricted)
 @attr cols : integer(2..4) = 2 - How many columns.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#multicol
 -->
@@ -232,7 +233,7 @@ Sets its content in columns.
 <!--
 Sets its paragraphs without a first-line indent.
 
-@class no-indent (div)
+@class no-indent (div, restricted)
 @see https://keystone.knight-owl.dev/shortcuts/reference/#no-indent
 -->
 
@@ -248,7 +249,7 @@ Keeps its content in an ODT only.
 The source of a quotation, for a shortcut's template. It prints nothing when its text
 is left out.
 
-@class optional-source (div, empty)
+@class optional-source (div, empty, restricted)
 @attr text - Who said it, a line of Markdown. It follows a dash.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#optional-source
 -->
@@ -256,14 +257,15 @@ is left out.
 <!--
 Starts a new page.
 
-@class pagebreak (div, empty)
+@class pagebreak (div, empty, restricted)
 @see https://keystone.knight-owl.dev/shortcuts/reference/#pagebreak
 -->
 
 <!--
 Starts a part of the book at a `#` heading, with the chapters after it.
 
-@class part (heading)
+@class part (heading, restricted)
+@attr part : container.part - Not needed here: a part ends the one before it.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#part
 -->
 
@@ -271,7 +273,7 @@ Starts a part of the book at a `#` heading, with the chapters after it.
 A quotation pulled out of the text: centered, large and italic, with optional rules and
 an optional source.
 
-@class pullquote (div)
+@class pullquote (div, restricted)
 @attr align : align.style = center - The alignment.
 @attr font-family : font.family - The font.
 @attr font-size : font.size = large - The size.
@@ -284,14 +286,14 @@ an optional source.
 <!--
 Sets its content in a narrower block, indented on both sides.
 
-@class quote (div)
+@class quote (div, restricted)
 @see https://keystone.knight-owl.dev/shortcuts/reference/#quote
 -->
 
 <!--
 A horizontal line that a shortcut's template can turn on.
 
-@class rule (div, empty)
+@class rule (div, empty, restricted)
 @attr style : "plain" | "ruled" - `ruled` draws the line; `plain`, or nothing, doesn't.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#rule
 -->
@@ -299,7 +301,7 @@ A horizontal line that a shortcut's template can turn on.
 <!--
 A break between scenes. Empty, it prints `* * *`; with content, it prints that.
 
-@class scene-break (div)
+@class scene-break (div, restricted)
 @see https://keystone.knight-owl.dev/shortcuts/reference/#scene-break
 -->
 
@@ -307,8 +309,9 @@ A break between scenes. Empty, it prints `* * *`; with content, it prints that.
 Gives a running-head mark a value from this point on. A span or a div sets its text and
 prints nothing; a heading sets its own text and prints as usual.
 
-@class set (div, span, heading)
+@class set (div, span, heading, restricted)
 @attr mark (required) - A mark declared under `marks:` in `pandoc.yaml`.
+@attr part : container.part - `none` takes a `#` heading out of the part before it.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#set
 -->
 
@@ -316,7 +319,7 @@ prints nothing; a heading sets its own text and prints as usual.
 Picks the value of a mark that a running head shows, on a page that sets more than one.
 It goes in header or footer text, around the marks.
 
-@class show (span)
+@class show (span, restricted)
 @attr value (required) - The value to show.
 | "first" - The first set on the page.
 | "last" - The last set on the page.
@@ -327,7 +330,7 @@ It goes in header or footer text, around the marks.
 <!--
 Where the author's content goes, in a shortcut's template.
 
-@class slot (div, span)
+@class slot (div, span, restricted)
 @see https://keystone.knight-owl.dev/shortcuts/reference/#slot
 -->
 
@@ -341,7 +344,7 @@ Sets text in small caps.
 <!--
 The source of a quotation, aligned right.
 
-@class source (div, empty)
+@class source (div, empty, restricted)
 @attr text (required) - Who said it, a line of Markdown. It follows a dash.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#source
 -->
@@ -349,7 +352,7 @@ The source of a quotation, aligned right.
 <!--
 Prints symbols the book's font lacks, as in `[≫]{.sym}`.
 
-@class sym (div, span)
+@class sym (div, span, restricted)
 @attr family : font.family = latin-modern-math - The font.
 @attr size : font.size - The size.
 @see https://keystone.knight-owl.dev/shortcuts/reference/#sym
@@ -379,7 +382,7 @@ Sets text in capitals. Code, math, notes and web addresses stay as typed.
 <!--
 Adds vertical space.
 
-@class vspace (div, empty)
+@class vspace (div, empty, restricted)
 @attr size (required) - How much space.
 | "none"
 | "tiny"
