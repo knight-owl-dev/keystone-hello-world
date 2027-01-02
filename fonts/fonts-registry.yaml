@@ -36,6 +36,14 @@
 #                      type family. When used as the document font, Keystone
 #                      also sets the sans-serif font to this companion.
 #
+# The two lines starting with @ add your fonts' names to the ones your editor
+# offers. Write them once, naming every font in this file, and keep the empty
+# lines around them. A build ignores them:
+# https://keystone.knight-owl.dev/writing/typography/#custom-fonts
+
+#   # @class font
+#   # @attr family : "my-serif" | "my-sans" | "my-display" | font-family
+
 # Example — serif with all variants + sans companion:
 #   my-serif:
 #     main:
