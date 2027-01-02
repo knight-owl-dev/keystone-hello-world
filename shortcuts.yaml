@@ -41,6 +41,8 @@
 # See https://keystone.knight-owl.dev/shortcuts/writing-shortcuts/ for the full
 # interface system reference.
 
+# @class poem-date : align - The date under a poem.
+# @attr style = right
 poem-date:
   class: align
   interface:
@@ -51,11 +53,14 @@ poem-date:
     ::: {.font style="italic"}
     :::
 
+# @class pause : scene-break (empty) - A pause between scenes.
 pause:
   class: scene-break
   body: |
     ~ ~ ~
 
+# @class thumbnail : figure - A small image.
+# @attr width = 25%
 thumbnail:
   class: figure
   interface:
